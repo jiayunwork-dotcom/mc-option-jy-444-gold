@@ -55,7 +55,7 @@ func Validate(p Params) error {
 // Payoff 返回未折现收益。亚式按路径全部价格点的算术平均结算，
 // 欧式按末价格结算；call 为 max(X-K,0)，put 为 max(K-X,0)。
 func Payoff(prices []float64, strike float64, isCall, isAsian bool) float64 {
-	underlying := prices[0]
+	underlying := prices[len(prices)-1]
 	if isAsian {
 		sum := 0.0
 		for _, s := range prices {
